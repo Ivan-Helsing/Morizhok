@@ -63,7 +63,16 @@ namespace StarterAssets
 
 		public void SprintInput(bool newSprintState)
 		{
-			sprint = newSprintState;
+			if (newSprintState)
+            {
+				if (sprint)
+                {
+					sprint = false;
+					return;
+                }
+				sprint = true;
+			}
+			
 		}
 
 		private void OnApplicationFocus(bool hasFocus)
