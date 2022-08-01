@@ -7,6 +7,7 @@ TagManager:
   - CinemachineTarget
   - Hot Plate
   - Cold Plate
+  - Pause Menu
   layers:
   - Default
   - TransparentFX
