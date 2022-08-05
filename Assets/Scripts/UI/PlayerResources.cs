@@ -23,6 +23,7 @@ public class PlayerResources : MonoBehaviour
 
     StarterAssetsInputs starterAssetsInputs;
     Burning burning;
+    MenuActions menuActions;
 
     // For calculation damage from burning
     private float damage;
@@ -38,8 +39,7 @@ public class PlayerResources : MonoBehaviour
 
     void Start()
     {
-        starterAssetsInputs = FindObjectOfType<StarterAssetsInputs>();
-        burning = FindObjectOfType<Burning>();
+        InitializeScriptObjects();
 
         playerCurrentHealth = playerMaxHealth;
         playerCurrentEndurance = playerMaxEndurance;
@@ -47,7 +47,7 @@ public class PlayerResources : MonoBehaviour
 
     void Update()
     {
-
+        if (menuActions.IsGameOverMenuActive()) return;
         //Health
         HealthDamaging();
         HealthFillAmount();
@@ -59,6 +59,13 @@ public class PlayerResources : MonoBehaviour
         EnduranceFillAmount();
         ShowEndurance();        
         RestoreEndurance();
+    }
+
+    private void InitializeScriptObjects()
+    {
+        starterAssetsInputs = FindObjectOfType<StarterAssetsInputs>();
+        burning = FindObjectOfType<Burning>();
+        menuActions = FindObjectOfType<MenuActions>();
     }
 
     private void HealthFillAmount()
@@ -84,7 +91,11 @@ public class PlayerResources : MonoBehaviour
 
     private void HealthDamaging()
     {
-        if (playerCurrentHealth <= 0f) return;
+        if (playerCurrentHealth <= 0f)
+        {
+            menuActions.GameOverActive();
+            return;
+        }
 
         if (burning.GetBurningCondition())
         {
@@ -126,7 +137,6 @@ public class PlayerResources : MonoBehaviour
         }
     }
 
-
     //if not enough endurance automatically switch off Sprint Stance
     private void SwitchOffSprint() 
     {
@@ -138,7 +148,7 @@ public class PlayerResources : MonoBehaviour
 
     private void RestoreEndurance()
     {
-        if (starterAssetsInputs.sprint) return;
+        if (starterAssetsInputs.sprint || playerCurrentEndurance == playerMaxEndurance) return;
         restoreEnduranceValue += Time.deltaTime * restoreRate;
 
         if (restoreEnduranceValue >= 1)
