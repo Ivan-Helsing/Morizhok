@@ -6,8 +6,7 @@ using StarterAssets;
 
 public class SprintHolded : MonoBehaviour
 {
-    [Header("Output")]
-    public StarterAssetsInputs starterAssetsInputs;
+    StarterAssetsInputs starterAssetsInputs;
 
 
     [SerializeField] Color32 sprintEnabled;
@@ -16,7 +15,7 @@ public class SprintHolded : MonoBehaviour
 
     void Start()
     {
-        
+        starterAssetsInputs = FindObjectOfType<StarterAssetsInputs>();
     }
 
 

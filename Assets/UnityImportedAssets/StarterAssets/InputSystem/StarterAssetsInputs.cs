@@ -20,8 +20,16 @@ namespace StarterAssets
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
 
+		private PlayerResources playerResources;
+
+        private void Start()
+        {
+			playerResources = FindObjectOfType<PlayerResources>();
+        }
+
+
 #if ENABLE_INPUT_SYSTEM && STARTER_ASSETS_PACKAGES_CHECKED
-		public void OnMove(InputValue value)
+        public void OnMove(InputValue value)
 		{
 			MoveInput(value.Get<Vector2>());
 		}
@@ -63,6 +71,8 @@ namespace StarterAssets
 
 		public void SprintInput(bool newSprintState)
 		{
+			if (playerResources.playerCurrentEndurance <= 0) newSprintState = false;
+
 			if (newSprintState)
             {
 				if (sprint)
