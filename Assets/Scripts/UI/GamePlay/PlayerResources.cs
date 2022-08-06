@@ -23,7 +23,7 @@ public class PlayerResources : MonoBehaviour
 
     StarterAssetsInputs starterAssetsInputs;
     Burning burning;
-    MenuActions menuActions;
+    PauseMenuActions pauseMenuActions;
 
     // For calculation damage from burning
     private float damage;
@@ -47,7 +47,7 @@ public class PlayerResources : MonoBehaviour
 
     void Update()
     {
-        if (menuActions.IsGameOverMenuActive()) return;
+        if (pauseMenuActions.IsGameOverMenuActive()) return;
         //Health
         HealthDamaging();
         HealthFillAmount();
@@ -65,7 +65,7 @@ public class PlayerResources : MonoBehaviour
     {
         starterAssetsInputs = FindObjectOfType<StarterAssetsInputs>();
         burning = FindObjectOfType<Burning>();
-        menuActions = FindObjectOfType<MenuActions>();
+        pauseMenuActions = FindObjectOfType<PauseMenuActions>();
     }
 
     private void HealthFillAmount()
@@ -93,7 +93,7 @@ public class PlayerResources : MonoBehaviour
     {
         if (playerCurrentHealth <= 0f)
         {
-            menuActions.GameOverActive();
+            pauseMenuActions.GameOverActive();
             return;
         }
 

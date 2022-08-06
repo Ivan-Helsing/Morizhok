@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MenuActions : MonoBehaviour
+public class PauseMenuActions : MonoBehaviour
 {
 
     [SerializeField] GameObject pauseMenuCanvas;
@@ -24,12 +24,12 @@ public class MenuActions : MonoBehaviour
     public void PauseGameMenu()
     {        
         pauseMenuCanvas.SetActive(!pauseMenuCanvas.activeSelf);
-        PouseAndResumeApplication();
+        PauseAndResumeApplication();
     }
 
 
 
-    private void PouseAndResumeApplication()
+    private void PauseAndResumeApplication()
     {
         if (pauseMenuCanvas.activeSelf)
         {
