@@ -7,7 +7,6 @@ public class GameOverAnimation : MonoBehaviour
 {
 
     Image currentImage;
-    Color32 startColor;
 
     [SerializeField] float increasingRate;
     private float fillingValue;

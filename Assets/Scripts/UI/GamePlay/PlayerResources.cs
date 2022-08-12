@@ -7,12 +7,16 @@ using StarterAssets;
 
 public class PlayerResources : MonoBehaviour
 {
+
+
     [Header("Player Characteristics")]
     [SerializeField] float playerMaxHealth;
     [SerializeField] float playerMaxEndurance;
 
     public float playerCurrentHealth;
     public float playerCurrentEndurance;
+
+    public bool playerAlive;
 
     [Header("Player Characteristics Bars")]
     [SerializeField] TMP_Text playerHealthText;
@@ -52,6 +56,7 @@ public class PlayerResources : MonoBehaviour
         HealthDamaging();
         HealthFillAmount();
         ShowHealth();
+        PlayerAlive();
 
         // Endurance
         EnduranceConsumable();
@@ -59,6 +64,15 @@ public class PlayerResources : MonoBehaviour
         EnduranceFillAmount();
         ShowEndurance();        
         RestoreEndurance();
+    }
+
+    private void PlayerAlive()
+    {
+        if (playerCurrentHealth <= 0)
+        {
+            playerAlive = false;
+        }
+        else playerAlive = true;
     }
 
     private void InitializeScriptObjects()

@@ -3,8 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-
-
 public class Burning : MonoBehaviour
 {
     [SerializeField] GameObject burningParticles;
@@ -33,6 +31,7 @@ public class Burning : MonoBehaviour
 
     private void Start()
     {
+
         controller = FindObjectOfType<ThirdPersonController>();
     }
 

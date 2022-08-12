@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class SceneTransition : MonoBehaviour
 {
 
-
+    public string currentScene;
 
     public void StartGameLevel()
     {
@@ -22,6 +22,17 @@ public class SceneTransition : MonoBehaviour
     {
         SceneManager.LoadSceneAsync("IslandLawn");
 
+    }
+
+    public void ToRoomLevel()
+    {
+        SceneManager.LoadSceneAsync("SimpleLevel 01");
+        currentScene = "SimpleLevel 01";
+    }
+
+    public void RestartCurrentRoomLevel()
+    {
+        SceneManager.LoadScene(currentScene);
     }
 
 }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PauseMenuActions : MonoBehaviour
 {
@@ -9,10 +10,24 @@ public class PauseMenuActions : MonoBehaviour
     [SerializeField] GameObject gameOverMenu;
 
 
+    [SerializeField] PlayerInput playerInput;
+    PlayerResources playerResources;
+
+
+    private void Start()
+    {
+        playerInput = gameObject.GetComponent<PlayerInput>();
+        playerResources = FindObjectOfType<PlayerResources>();
+    }
+
     // todo only whyle Player Die.
     public void GameOverActive()
     {
-        gameOverMenu.SetActive(!gameOverMenu.activeSelf);
+        if (!playerResources.playerAlive)
+        {
+            //playerInput.SetActive(false);
+            gameOverMenu.SetActive(!gameOverMenu.activeSelf);
+        }
     }
 
     public bool IsGameOverMenuActive()
