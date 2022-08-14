@@ -9,6 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: ee919c101131a734fb8b7b56a15114d7
   - enabled: 1
-    path: Assets/Scenes/IslandLawn.unity
-    guid: d1c3109bdb54ad54c8a2b2838528e640
+    path: Assets/Scenes/SimpleLevel 01.unity
+    guid: 720f8840f424f3f4e966c3681f09897a
   m_configObjects: {}

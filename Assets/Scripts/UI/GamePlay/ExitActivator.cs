@@ -7,13 +7,19 @@ public class ExitActivator : MonoBehaviour
 
     [SerializeField] GameObject levelCompletedMenu;
 
+    [SerializeField] ParticleSystem completeEffect;
 
     public int activationNumberOfKeys;
 
     public int numberOfKeys;
 
+    private Vector3 effectPosition;
 
-
+    void Start()
+    {
+        effectPosition = gameObject.transform.position;
+        if (gameObject.activeSelf) gameObject.SetActive(false);
+    }
 
     public void ExitActive()
     {
@@ -34,15 +40,15 @@ public class ExitActivator : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             PopupLevelCompletedMenu();
-            // todo ParticleSystem Enable for complet the level
-            Debug.Log("Level Completed");
-            Destroy(gameObject);
+            CompleteEffect();
+            Debug.Log("Level Completed");            
+            Destroy(gameObject);            
         }
     }
 
-    // Start is called before the first frame update
-    void Start()
+    private void CompleteEffect()
     {
-        if (gameObject.activeSelf) gameObject.SetActive(false);
+        Instantiate(completeEffect, effectPosition, Quaternion.identity);
     }
+
 }

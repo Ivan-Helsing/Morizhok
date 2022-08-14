@@ -10,22 +10,23 @@ public class PauseMenuActions : MonoBehaviour
     [SerializeField] GameObject gameOverMenu;
 
 
-    [SerializeField] PlayerInput playerInput;
+    PlayerInput playerInput;
     PlayerResources playerResources;
 
 
     private void Start()
     {
-        playerInput = gameObject.GetComponent<PlayerInput>();
+        playerInput = FindObjectOfType<PlayerInput>();
         playerResources = FindObjectOfType<PlayerResources>();
+        if (!playerInput.inputIsActive) playerInput.ActivateInput();
     }
 
-    // todo only whyle Player Die.
+    
     public void GameOverActive()
     {
         if (!playerResources.playerAlive)
         {
-            //playerInput.SetActive(false);
+            playerInput.DeactivateInput();
             gameOverMenu.SetActive(!gameOverMenu.activeSelf);
         }
     }
@@ -46,7 +47,7 @@ public class PauseMenuActions : MonoBehaviour
 
     private void PauseAndResumeApplication()
     {
-        if (pauseMenuCanvas.activeSelf)
+        if (Time.timeScale != 0)
         {
             Time.timeScale = 0;
             return;
