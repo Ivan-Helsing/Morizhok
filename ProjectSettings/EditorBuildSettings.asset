@@ -9,6 +9,21 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: ee919c101131a734fb8b7b56a15114d7
   - enabled: 1
-    path: Assets/Scenes/SimpleLevel 01.unity
+    path: Assets/Scenes/Morizhok.unity
+    guid: ab7a062355b7baa45af8cc9d7b7f4f18
+  - enabled: 1
+    path: Assets/Scenes/AbstractWorld/SimpleLevel 1.unity
     guid: 720f8840f424f3f4e966c3681f09897a
+  - enabled: 1
+    path: Assets/Scenes/AbstractWorld/SimpleLevel 2.unity
+    guid: 61fdc864d6780ec40a5fec1e8f9f77a4
+  - enabled: 1
+    path: Assets/Scenes/AbstractWorld/SimpleLevel 3.unity
+    guid: 1c058f596ee42e144891f047278cba24
+  - enabled: 1
+    path: Assets/Scenes/AbstractWorld/SimpleLevel 4.unity
+    guid: b075543dabfed87438b8e37506c8266c
+  - enabled: 1
+    path: Assets/Scenes/AbstractWorld/SimpleLevel 5.unity
+    guid: 07e2e390aa30d6842a64cbba48f9abe8
   m_configObjects: {}

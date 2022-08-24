@@ -5,19 +5,18 @@ using UnityEngine;
 public class ExitActivator : MonoBehaviour
 {
 
-    [SerializeField] GameObject levelCompletedMenu;
-
     [SerializeField] ParticleSystem completeEffect;
 
     public int activationNumberOfKeys;
 
     public int numberOfKeys;
 
+    private PauseMenuActions pauseMenuActions;
     private Vector3 effectPosition;
 
     void Start()
     {
-        effectPosition = gameObject.transform.position;
+        pauseMenuActions = FindObjectOfType<PauseMenuActions>();
         if (gameObject.activeSelf) gameObject.SetActive(false);
     }
 
@@ -30,16 +29,12 @@ public class ExitActivator : MonoBehaviour
 
     }
 
-    private void PopupLevelCompletedMenu()
-    {
-        levelCompletedMenu.SetActive(true);
-    }
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag == "Player")
         {
-            PopupLevelCompletedMenu();
+            effectPosition = gameObject.transform.position;
+            pauseMenuActions.PopupLevelCompletedMenu();
             CompleteEffect();
             Debug.Log("Level Completed");            
             Destroy(gameObject);            

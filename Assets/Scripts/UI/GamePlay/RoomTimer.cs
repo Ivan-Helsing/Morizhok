@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class RoomTimer : MonoBehaviour
 {
@@ -33,6 +34,10 @@ public class RoomTimer : MonoBehaviour
     //Increase value of variable after overfloating variable lower graduation.
     private int increaserValue = 1;
 
+    private void Start()
+    {
+        if (SceneManager.GetActiveScene().name == "Morizhok") { gameObject.SetActive(false); }
+    }
 
     void Update()
     {

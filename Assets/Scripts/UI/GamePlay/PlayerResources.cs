@@ -4,6 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using StarterAssets;
+using UnityEngine.SceneManagement;
 
 public class PlayerResources : MonoBehaviour
 {
@@ -26,7 +27,7 @@ public class PlayerResources : MonoBehaviour
     [SerializeField] Image enduranceBar;
 
     StarterAssetsInputs starterAssetsInputs;
-    Burning burning;
+    EnvironmentInteractions environmentInteractions;
     PauseMenuActions pauseMenuActions;
 
     // For calculation damage from burning
@@ -78,7 +79,7 @@ public class PlayerResources : MonoBehaviour
     private void InitializeScriptObjects()
     {
         starterAssetsInputs = FindObjectOfType<StarterAssetsInputs>();
-        burning = FindObjectOfType<Burning>();
+        environmentInteractions = FindObjectOfType<EnvironmentInteractions>();
         pauseMenuActions = FindObjectOfType<PauseMenuActions>();
     }
 
@@ -111,7 +112,17 @@ public class PlayerResources : MonoBehaviour
             return;
         }
 
-        if (burning.GetBurningCondition())
+        if (environmentInteractions.GetHighBurningCondition())
+        {
+            damage += Time.deltaTime * 10;
+            if (damage >= 5)
+            {
+                clearDamage = Mathf.FloorToInt(damage);
+                damage = 0f;
+            }
+        }
+
+        if (environmentInteractions.GetBurningCondition() && !environmentInteractions.GetHighBurningCondition())
         {
             damage += Time.deltaTime;
             if (damage >= 1)
@@ -129,6 +140,8 @@ public class PlayerResources : MonoBehaviour
 
     private void EnduranceConsumable()
     {
+        if (SceneManager.GetActiveScene().name == "Morizhok") { return; }
+
         if (playerCurrentEndurance <= 0f)
         {
             playerCurrentEndurance = 0f;
@@ -162,7 +175,7 @@ public class PlayerResources : MonoBehaviour
 
     private void RestoreEndurance()
     {
-        if (starterAssetsInputs.sprint || playerCurrentEndurance == playerMaxEndurance) return;
+        if (playerCurrentEndurance == playerMaxEndurance) return;
         restoreEnduranceValue += Time.deltaTime * restoreRate;
 
         if (restoreEnduranceValue >= 1)

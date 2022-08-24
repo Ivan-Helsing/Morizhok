@@ -8,6 +8,9 @@ TagManager:
   - Hot Plate
   - Cold Plate
   - Pause Menu
+  - Moving Platform
+  - Disapear Floor
+  - HighBurning
   layers:
   - Default
   - TransparentFX

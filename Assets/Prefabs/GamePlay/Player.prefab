@@ -125,6 +125,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8338988566280778637, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
   m_PrefabInstance: {fileID: 1608128741936760546}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2527406600359790603 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3837663348675104489, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+  m_PrefabInstance: {fileID: 1608128741936760546}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6614617067792246038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2527406600359790603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 535224882abf481479e1280a7c0d9dc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1608128742765093639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137,8 +154,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: effacac005e7fc14e979b351b2747a54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  burningParticles: {fileID: 24280728307183462, guid: 320e90817b21c4544a3d2a42f1d3593c, type: 3}
+  burningParticles: {fileID: 19800002, guid: 1c20c7996d683754db1f0f62a361952c, type: 3}
   stopBurningDelay: 1
+  highBurningParticles: {fileID: 5402637516695883132, guid: dd80122ee946c5e4baef80a631868249, type: 3}
 --- !u!1001 &1608128742259720403
 PrefabInstance:
   m_ObjectHideFlags: 0

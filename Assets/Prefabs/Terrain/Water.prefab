@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2792328659171113918}
   - component: {fileID: 2792328659171113917}
   - component: {fileID: 2792328659171113916}
+  - component: {fileID: 854546160}
   m_Layer: 0
   m_Name: Water
   m_TagString: Untagged
@@ -90,9 +91,23 @@ MeshCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2792328659171113915}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 4
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &854546160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2792328659171113915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bebf120ce45e6144b1940bdb8922ced, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  homePortal: {fileID: 0}
+  teleportEffect: {fileID: 19800000, guid: ada5d62ffe762ce4fbccc70dcdbc9022, type: 3}

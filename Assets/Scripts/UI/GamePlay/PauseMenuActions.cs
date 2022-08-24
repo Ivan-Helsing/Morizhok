@@ -8,6 +8,7 @@ public class PauseMenuActions : MonoBehaviour
 
     [SerializeField] GameObject pauseMenuCanvas;
     [SerializeField] GameObject gameOverMenu;
+    [SerializeField] GameObject levelCompletedMenu;
 
 
     PlayerInput playerInput;
@@ -44,6 +45,10 @@ public class PauseMenuActions : MonoBehaviour
     }
 
 
+    public void PopupLevelCompletedMenu()
+    {
+        levelCompletedMenu.SetActive(true);
+    }
 
     private void PauseAndResumeApplication()
     {
