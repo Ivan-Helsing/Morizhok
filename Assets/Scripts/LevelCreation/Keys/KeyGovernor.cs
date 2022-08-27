@@ -15,7 +15,6 @@ public class KeyGovernor : MonoBehaviour
 
     public byte keySum = 0;
 
-
     public void PickUpLevelComplete(Vector3 vector3)
     {
         ParticleSystem completeKey = Instantiate(levelCompleteEffect, vector3, Quaternion.Euler(-90f, 0f, 0f));

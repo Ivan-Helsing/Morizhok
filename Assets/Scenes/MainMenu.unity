@@ -669,7 +669,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &585153246
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3389,7 +3389,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 554458087}
         m_TargetAssemblyTypeName: SceneTransition, Assembly-CSharp
-        m_MethodName: ToRoomLevel
+        m_MethodName: ToMorizhok
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

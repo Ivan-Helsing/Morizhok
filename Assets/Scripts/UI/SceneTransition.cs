@@ -7,7 +7,7 @@ public class SceneTransition : MonoBehaviour
 {
 
     public int nextLevel = 1;
-    
+
     public void ToMainMenu()
     {
         SceneManager.LoadScene("MainMenu");

@@ -39,5 +39,8 @@ public class KeyLevelCompleted : MonoBehaviour
         gameObject.SetActive(true);
     }
 
-
+    private void OnDestroy()
+    {
+        PlayerPrefs.SetInt("LevelsCompleted", 1);
+    }
 }

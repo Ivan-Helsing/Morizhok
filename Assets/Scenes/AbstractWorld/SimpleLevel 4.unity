@@ -3384,7 +3384,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8125583956231695983, guid: 2e498710339820445a8852dcf446f85c, type: 3}
       propertyPath: keyActivationSum
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2e498710339820445a8852dcf446f85c, type: 3}
