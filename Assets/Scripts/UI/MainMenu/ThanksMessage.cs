@@ -21,6 +21,7 @@ public class ThanksMessage : MonoBehaviour
     public void CloseWindow()
     {
         thanks.SetActive(false);
+        PlayerPrefs.SetInt("LevelsCompleted", 0);
     }
 
 
