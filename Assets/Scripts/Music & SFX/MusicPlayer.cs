@@ -4,6 +4,15 @@ using UnityEngine;
 
 public class MusicPlayer : MonoBehaviour
 {
+
+
+    AudioSource musicVolume;
+
+    private void Start()
+    {
+        musicVolume = GetComponent<AudioSource>();
+    }
+
     private void Awake()
     {
         int numMusicPlayers = FindObjectsOfType<MusicPlayer>().Length;
@@ -17,5 +26,9 @@ public class MusicPlayer : MonoBehaviour
         }
     }
 
+    public void VolumeAdjust(float value)
+    {
+        musicVolume.volume = value;
+    }
 
 }

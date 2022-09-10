@@ -5,6 +5,7 @@ using UnityEngine;
 public class Menu : MonoBehaviour
 {
     [SerializeField] GameObject mainMenu;
+    [SerializeField] GameObject settingsMenu;
     [SerializeField] GameObject supportInfo;
     [SerializeField] GameObject creatorsInfo;
 
@@ -18,6 +19,7 @@ public class Menu : MonoBehaviour
     private void ActivateMainMenu()
     {
         if (!mainMenu.activeSelf) { mainMenu.SetActive(true); }
+        if (settingsMenu.activeSelf) { settingsMenu.SetActive(false); }
         if (supportInfo.activeSelf) { supportInfo.SetActive(false); }
         if (creatorsInfo.activeSelf) { creatorsInfo.SetActive(false); }
     }
@@ -53,6 +55,21 @@ public class Menu : MonoBehaviour
     public void CreatorsInfo()
     {
         creatorsInfo.SetActive(!creatorsInfo.activeSelf);
+    }
+
+    public void Settings()
+    {
+        if (mainMenu.activeSelf)
+        {
+            settingsMenu.SetActive(!settingsMenu.activeSelf);
+            mainMenu.SetActive(!mainMenu.activeSelf);
+        }
+        else
+        {
+            settingsMenu.SetActive(!settingsMenu.activeSelf);
+            mainMenu.SetActive(!mainMenu.activeSelf);
+        }
+        
     }
 
 }

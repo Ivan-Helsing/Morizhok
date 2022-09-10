@@ -17,7 +17,7 @@ public class AutoScrollBar : MonoBehaviour
 
     void Update()
     {
-        if (scrollbar.value > 0)
+        if (scrollbar.value > 0.29)
         {
             scrollbar.value += Time.deltaTime * -scrollSpeed;
         }
