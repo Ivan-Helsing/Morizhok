@@ -1,11 +1,11 @@
 using System;
 using System.Linq;
 using StarterAssetsPackageChecker;
+using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 #if STARTER_ASSETS_PACKAGES_CHECKED
-using Cinemachine;
 #endif
 
 namespace StarterAssets
